@@ -1,0 +1,31 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title Counter
+    style
+      include ./styles.css
+    script.
+      window.count = !{count};
+  body
+    main.layout
+      header.layout__header
+        .layout__container
+          h1.layout__title
+            | Express 
+            span.layout__subtitle SERVER-SIDE RENDERING
+
+      .layout__content
+        .counter
+          .counter__card
+            h2.counter__title Counter
+
+            .counter__display#display #{count}
+
+            .counter__controls
+              button#decrease.counter__button.counter__button--decrease -
+              button#reset.counter__button.counter__button--reset Reset
+              button#increase.counter__button.counter__button--increase +
+    script
+      include ./app.js

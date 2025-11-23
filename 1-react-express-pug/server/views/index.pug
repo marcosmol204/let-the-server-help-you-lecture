@@ -1,0 +1,19 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    link(rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgYGBgAAAABAABJzQnCgAAAABJRU5ErkJggg==")
+    
+    title Counter
+
+    - const styles = getCssHrefs('src/main.jsx')
+    each href in styles
+        link(rel="stylesheet" href=href)
+    script(type="module" src=getFileSource('src/main.jsx'))
+
+    script.
+      window.__INITIAL_COUNT__ = !{count};
+
+  body
+    #root
